@@ -1,0 +1,95 @@
+name: "build and release (manual)"
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release 的 tag（例如 v0.19.0 或 0.19.0）"
+        required: true
+        type: string
+      title:
+        description: "Release 标题（留空则使用 Desktop App <tag>）"
+        required: false
+        type: string
+
+jobs:
+  windows-build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup node
+        uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+
+      - name: Install Rust stable
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          run_install: false
+
+      # 把输入的 tag 规范成版本号（去掉开头的 v），写回 tauri.conf.json，
+      # 让编译出的实际版本号与 tag 完全一致
+      - name: Set app version from tag
+        shell: bash
+        env:
+          TAG_INPUT: ${{ inputs.tag }}
+        run: |
+          VERSION="${TAG_INPUT#v}"
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          VERSION="$VERSION" node -e "const fs=require('fs');const p='src-tauri/tauri.conf.json';const j=JSON.parse(fs.readFileSync(p,'utf8'));j.version=process.env.VERSION;fs.writeFileSync(p,JSON.stringify(j,null,2)+'\n');"
+
+      - name: Install frontend dependencies
+        run: pnpm install
+
+      - name: Build tauri app
+        uses: tauri-apps/tauri-action@v0
+
+      - name: Create artifacts directory
+        shell: bash
+        run: mkdir -p artifacts
+
+      - name: Copy nsis to release assets
+        shell: bash
+        run: cp src-tauri/target/release/bundle/nsis/jmcomic-downloader_${VERSION}_x64-setup.exe artifacts/jmcomic-downloader_${VERSION}_windows_x64.exe
+
+      - name: Zip portable to release assets
+        shell: bash
+        run: |
+          cd src-tauri/target/release
+          7z a -tzip ../../../artifacts/jmcomic-downloader_${VERSION}_windows_x64_portable.zip jmcomic-downloader.exe
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-assets
+          path: artifacts/*
+
+  create-release:
+    needs: [ windows-build ]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download Windows assets
+        uses: actions/download-artifact@v4
+        with:
+          name: windows-assets
+          path: artifacts/windows
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tag_name: ${{ inputs.tag }}
+          name: ${{ inputs.title || format('Desktop App {0}', inputs.tag) }}
+          body: |
+            手动触发编译发布。
+          files: |
+            artifacts/windows/*
+          draft: false
+          prerelease: false
