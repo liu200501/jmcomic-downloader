@@ -284,7 +284,11 @@ export type Config = { username: string; password: string; downloadDir: string; 
 /**
  * 导出跳过模式
  */
-exportSkipMode: ExportSkipMode }
+exportSkipMode: ExportSkipMode; 
+/**
+ * 外观主题
+ */
+theme: ThemeMode }
 export type DownloadAllFavoritesEvent = { event: "GetFavoritesStart" } | { event: "GetComicsProgress"; data: { current: number; total: number } } | { event: "StartCreateDownloadTasks"; data: { comicId: number; comicTitle: string; current: number; total: number } } | { event: "CreatingDownloadTask"; data: { comicId: number; current: number } } | { event: "EndCreateDownloadTasks"; data: { comicId: number } } | { event: "GetComicsEnd" }
 export type DownloadEvent = { event: "Speed"; data: { speed: string } } | { event: "Sleeping"; data: { chapterId: number; remainingSec: number } } | { event: "TaskCreate"; data: { state: DownloadTaskState; comic: Comic; chapterInfo: ChapterInfo; downloadedImgCount: number; totalImgCount: number } } | { event: "TaskDelete"; data: { chapterId: number } } | { event: "TaskUpdate"; data: { chapterId: number; state: DownloadTaskState; downloadedImgCount: number; totalImgCount: number } }
 export type DownloadFormat = "Jpeg" | "Png" | "Webp"
@@ -325,6 +329,10 @@ export type SearchResultVariant = { SearchResult: SearchResult } | { Comic: Comi
 export type SearchSort = "Latest" | "View" | "Picture" | "Like"
 export type UpdateDownloadedComicsEvent = { event: "GetComicStart"; data: { total: number } } | { event: "GetComicProgress"; data: { current: number; total: number } } | { event: "CreateDownloadTasksStart"; data: { comicId: number; comicTitle: string; current: number; total: number } } | { event: "CreateDownloadTaskProgress"; data: { comicId: number; current: number } } | { event: "CreateDownloadTasksEnd"; data: { comicId: number } } | { event: "GetComicEnd" }
 export type WeeklyType = { id: string; title: string }
+/**
+ * 外观主题
+ */
+export type ThemeMode = "System" | "Light" | "Dark"
 
 /** tauri-specta globals **/
 

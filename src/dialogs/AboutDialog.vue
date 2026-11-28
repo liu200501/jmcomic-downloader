@@ -26,15 +26,15 @@ onMounted(async () => {
           <div class="mt-1">你的支持是我持续更新维护的动力🙏</div>
         </div>
         <div class="flex flex-col w-full gap-row-3 px-6">
-          <div class="flex items-center justify-between py-2 px-4 bg-gray-100 rounded-lg">
+          <div class="flex items-center justify-between py-2 px-4 bg-gray-100 dark:bg-white/6 rounded-lg">
             <span class="text-gray-500">软件版本</span>
             <div class="font-medium">v{{ version }}</div>
           </div>
-          <div class="flex items-center justify-between py-2 px-4 bg-gray-100 rounded-lg">
+          <div class="flex items-center justify-between py-2 px-4 bg-gray-100 dark:bg-white/6 rounded-lg">
             <span class="text-gray-500">开源地址</span>
             <n-a href="https://github.com/lanyeeee/jmcomic-downloader" target="_blank">GitHub</n-a>
           </div>
-          <div class="flex items-center justify-between py-2 px-4 bg-gray-100 rounded-lg">
+          <div class="flex items-center justify-between py-2 px-4 bg-gray-100 dark:bg-white/6 rounded-lg">
             <span class="text-gray-500">问题反馈</span>
             <n-a href="https://github.com/lanyeeee/jmcomic-downloader/issues" target="_blank">GitHub Issues</n-a>
           </div>

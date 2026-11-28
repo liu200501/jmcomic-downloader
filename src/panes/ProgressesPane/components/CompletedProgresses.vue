@@ -17,7 +17,7 @@ const completedProgresses = computed<[number, ProgressData][]>(() =>
 <template>
   <div class="h-full flex flex-col gap-row-2 px-2 overflow-auto">
     <div
-      class="grid grid-cols-[1fr_1fr] py-2 px-4 bg-gray-100 rounded-lg"
+      class="grid grid-cols-[1fr_1fr] py-2 px-4 bg-gray-100 dark:bg-white/6 rounded-lg"
       v-for="[chapterId, { comic, chapterInfo }] in completedProgresses"
       :key="chapterId">
       <span class="text-ellipsis whitespace-nowrap overflow-hidden" :title="comic.name">

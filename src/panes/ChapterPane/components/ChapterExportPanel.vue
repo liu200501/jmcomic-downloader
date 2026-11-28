@@ -231,7 +231,7 @@ const ChapterCheckbox = defineComponent({
       <NCheckbox
         data-key={props.chapter.chapterId}
         class={[
-          'hover:bg-gray-200!',
+          'hover:bg-gray-200! dark:hover:bg-white/10!',
           {
             selectable: isChapterSelectable(props.chapter),
             selected: selectedIds.value.has(props.chapter.chapterId),
@@ -268,7 +268,7 @@ const ChapterCheckbox = defineComponent({
         <template #trigger>
           <n-icon class="ml-1 cursor-help" size="22"><PhPalette /></n-icon>
         </template>
-        <div class="flex flex-col gap-1 text-xs leading-5 bg-white p-2 rounded-lg">
+        <div class="flex flex-col gap-1 text-xs leading-5 bg-white dark:bg-[#2b2b2b] p-2 rounded-lg">
           <div class="flex items-center gap-2">
             <span class="h-3.5 w-3.5 shrink-0 rounded border border-solid border-orange bg-orange-1" />
             <span>仅 曾导出过PDF</span>

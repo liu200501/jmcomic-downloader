@@ -8,6 +8,7 @@ import { NButton, NDialog, NTabs, NTabPane, NModal } from 'naive-ui'
 import DownloadSettings from './components/DownloadSettings.vue'
 import NetworkSettings from './components/NetworkSettings.vue'
 import ExportSettings from './components/ExportSettings.vue'
+import AppearanceSettings from './components/AppearanceSettings.vue'
 
 const store = useStore()
 
@@ -38,6 +39,9 @@ async function showConfigInFileManager() {
           </n-tab-pane>
           <n-tab-pane name="export_settings" tab="导出相关">
             <ExportSettings />
+          </n-tab-pane>
+          <n-tab-pane name="appearance_settings" tab="外观相关">
+            <AppearanceSettings />
           </n-tab-pane>
         </n-tabs>
 

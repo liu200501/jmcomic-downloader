@@ -37,6 +37,8 @@ pub struct Config {
     pub enable_merge_pdf: bool,
     /// 导出跳过模式
     pub export_skip_mode: ExportSkipMode,
+    /// 外观主题
+    pub theme: ThemeMode,
 }
 
 impl Config {
@@ -129,6 +131,7 @@ impl Config {
             create_pdf_concurrency: cpu_core_num,
             enable_merge_pdf: true,
             export_skip_mode: ExportSkipMode::default(),
+            theme: ThemeMode::default(),
         }
     }
 }
@@ -154,4 +157,16 @@ pub enum ExportSkipMode {
     SkipExisting,
     /// 跳过曾导出过的章节（即使本地文件已删除）
     SkipExported,
+}
+
+/// 外观主题
+#[derive(Default, Debug, Copy, Clone, PartialEq, Serialize, Deserialize, Type)]
+pub enum ThemeMode {
+    /// 跟随系统
+    #[default]
+    System,
+    /// 浅色
+    Light,
+    /// 深色
+    Dark,
 }
